@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шупенева Светлана — финансовый контроллинг</title>
+  <meta name="description" content="Руководитель направления финансового контроллинга / финансовый контролёр. Управленческая отчётность, закрытие периода, качество финданных. Москва, гибрид.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Cormorant:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:      #eae5db;
+      --cream-soft: #e2dcd0;
+      --ink:        #22201a;
+      --ink-soft:   #55524a;
+      --olive:      #575c41;
+      --olive-deep: #43472f;
+      --line:       rgba(34, 32, 26, .28);
+      --line-cream: rgba(234, 229, 219, .38);
+      --font-sans:  "Commissioner", sans-serif;
+      --font-serif: "Cormorant", serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* лёгкое бумажное зерно поверх всей страницы */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection { background: var(--olive); color: var(--cream); }
+
+    a { color: inherit; }
+
+    .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+    /* ===== Header ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 32px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header__name {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+    .site-nav { display: flex; gap: 28px; }
+    .site-nav a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s;
+    }
+    .site-nav a:hover { border-bottom-color: var(--ink); }
+
+    /* ===== Hero ===== */
+    .hero { padding: clamp(64px, 9vw, 120px) 0 clamp(56px, 7vw, 96px); text-align: center; }
+
+    .hero__title {
+      font-size: clamp(58px, 11.5vw, 152px);
+      line-height: .98;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+    .hero__title .row { display: block; }
+    .hero__title .paren {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: .92em;
+      letter-spacing: 0;
+    }
+
+    .hero__tagline {
+      margin-top: clamp(28px, 4vw, 48px);
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .hero__role {
+      margin-top: 14px;
+      max-width: 560px;
+      margin-inline: auto;
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .hero__actions { margin-top: 34px; }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .3s, color .3s, border-color .3s;
+    }
+    .btn--accent { background: var(--olive); color: var(--cream); border: 1px solid var(--olive); }
+    .btn--accent:hover { background: var(--olive-deep); }
+    .btn--quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn--quiet:hover { border-color: var(--ink); }
+
+    /* ===== Hero: фото + lead + круг ===== */
+    .hero-row {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(32px, 6vw, 88px);
+      align-items: center;
+      margin-top: clamp(64px, 9vw, 130px);
+      text-align: left;
+    }
+    .hero-photo { position: relative; max-width: 460px; justify-self: end; }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: saturate(.82) contrast(1.02) sepia(.1);
+    }
+    /* смещённая рамка-подложка — редакционный приём */
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 1px solid var(--line);
+      z-index: -1;
+    }
+    .hero-side { display: flex; flex-direction: column; gap: 40px; }
+    .hero-lead {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: 30ch;
+    }
+    .hero-circle {
+      width: min(280px, 100%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      align-self: flex-start;
+      margin-left: clamp(0px, 6vw, 72px);
+    }
+
+    /* ===== Польза: оливковая плиточная секция ===== */
+    .band--olive { background: var(--olive); color: var(--cream); }
+
+    .benefits { padding: clamp(72px, 9vw, 130px) 0; }
+    .benefits__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line-cream);
+    }
+    .benefits__intro {
+      grid-column: 1 / 2;
+      grid-row: span 2;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      border: 1px solid var(--line-cream);
+      margin: -1px 0 0 -1px;
+    }
+    .benefits__intro-text {
+      font-size: clamp(17px, 1.8vw, 21px);
+      font-weight: 500;
+      line-height: 1.45;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .tile {
+      padding: 32px 28px 36px;
+      border: 1px solid var(--line-cream);
+      margin: -1px 0 0 -1px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background .35s, color .35s;
+    }
+    .tile:hover { background: var(--cream); color: var(--ink); }
+    /* иконки из finance-card, перекрашенные в крем/графит;
+       на hover плитка светлеет — иконка плавно переливается в графит */
+    .tile__icon {
+      position: relative;
+      display: block;
+      width: 40px;
+      height: 40px;
+    }
+    .tile__icon img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left top;
+      transition: opacity .35s;
+    }
+    .tile__icon .icon-alt { opacity: 0; }
+    .tile:hover .icon-alt { opacity: 1; }
+    .tile__note {
+      font-size: 14.5px;
+      line-height: 1.5;
+      opacity: .85;
+      max-width: 30ch;
+    }
+    .tile--note { justify-content: center; }
+    .tile h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      margin-bottom: 10px;
+    }
+    .tile p { font-size: 13.5px; line-height: 1.55; opacity: .82; }
+
+    /* ===== Доверие: KPI ===== */
+    .trust { padding: clamp(80px, 10vw, 150px) 0 clamp(64px, 8vw, 110px); }
+    .trust__head { max-width: 520px; margin-bottom: clamp(56px, 7vw, 96px); }
+    .section-label {
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+    .trust__head h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 500;
+      letter-spacing: -.01em;
+      line-height: 1.08;
+    }
+    .trust__head p { margin-top: 18px; color: var(--ink-soft); font-size: 15.5px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(40px, 8vw, 120px);
+    }
+    .stat {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 42px;
+    }
+    /* асимметрия: правая колонка сдвинута вниз */
+    .stats > .stat:nth-child(even) { transform: translateY(clamp(24px, 4vw, 56px)); }
+    .stat__label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .stat__value {
+      display: block;
+      font-size: clamp(44px, 6vw, 76px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+    }
+    .stat__note {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 34ch;
+    }
+    /* сводная карточка «Ежемесячно» — во всю ширину ниже */
+    .stat--wide {
+      grid-column: 1 / -1;
+      margin-top: clamp(24px, 4vw, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+      gap: 32px;
+      align-items: baseline;
+      border-top: 1px solid var(--ink);
+      padding-top: 30px;
+      padding-bottom: 0;
+      transform: none !important;
+    }
+    .stat--wide .stat__value { font-size: clamp(30px, 4vw, 48px); }
+
+    /* ===== Marquee ===== */
+    .stack-marquee {
+      margin-top: clamp(48px, 6vw, 72px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      padding: 20px 0;
+    }
+    .stack-marquee__track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .stack-marquee__group {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 15px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .stack-marquee__dot { margin: 0 22px; color: var(--olive); }
+    @keyframes marquee { to { transform: translateX(calc(-100% / 6)); } }
+
+    /* ===== Обсудить: форма ===== */
+    .form-section { padding: clamp(80px, 10vw, 150px) 0; }
+    .form-section .section-label { margin-bottom: 16px; }
+    .form-section h2 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+    .form-section__sub { margin-top: 16px; color: var(--ink-soft); font-size: 15.5px; max-width: 44ch; }
+
+    .demo-form {
+      margin-top: clamp(44px, 5vw, 64px);
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+    }
+    .demo-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .demo-form input,
+    .demo-form textarea {
+      border: none;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 10px 0 12px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      color: var(--ink);
+      border-radius: 0;
+      resize: vertical;
+      transition: border-color .3s;
+    }
+    .demo-form input:focus,
+    .demo-form textarea:focus {
+      outline: none;
+      border-bottom-color: var(--olive);
+    }
+    .demo-form .btn { align-self: flex-start; }
+    .demo-form__notice {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink-soft);
+    }
+
+    /* ===== Контакты ===== */
+    .contacts-band { background: var(--olive); color: var(--cream); }
+    .contacts { padding: clamp(72px, 9vw, 120px) 0; }
+    .contacts .section-label { color: var(--cream-soft); }
+    .contacts h2 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 500;
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line-cream);
+    }
+    .contact__meta {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .contact__label {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+      white-space: nowrap;
+    }
+    .contact__value {
+      font-size: clamp(19px, 2.6vw, 28px);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s;
+      word-break: break-word;
+    }
+    .contact__value:hover { border-bottom-color: var(--cream); }
+
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--line-cream);
+      border-radius: 999px;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: background .3s, color .3s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--cream); color: var(--olive); }
+    .copy-btn.copied { background: var(--cream); color: var(--olive); }
+
+    /* ===== Footer ===== */
+    .band--olive-deep { background: var(--olive-deep); color: var(--cream); }
+    .site-footer { padding: 40px 32px; font-size: 13.5px; }
+    .site-footer p + p { margin-top: 6px; opacity: .7; }
+
+    /* ===== Reveal-on-scroll ===== */
+    .reveal { opacity: 0; }
+    .reveal.revealed { animation: rise .8s cubic-bezier(.22, .61, .36, 1) both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .revealed.shown, .shown { opacity: 1; transform: none; }
+
+    /* ===== Hero: каскад появления при загрузке ===== */
+    .hero-fade { opacity: 0; animation: rise .9s cubic-bezier(.22, .61, .36, 1) both; }
+    .hero-fade--1 { animation-delay: .05s; }
+    .hero-fade--2 { animation-delay: .2s; }
+    .hero-fade--3 { animation-delay: .35s; }
+    .hero-fade--4 { animation-delay: .5s; }
+    .hero-fade--5 { animation-delay: .65s; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .benefits__grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits__intro { grid-row: span 1; grid-column: 1 / -1; }
+      .stats { column-gap: 40px; }
+    }
+    @media (max-width: 640px) {
+      .site-header { flex-direction: column; gap: 12px; padding: 14px 20px; }
+      .site-nav { gap: 18px; flex-wrap: wrap; justify-content: center; }
+      .hero-row { grid-template-columns: 1fr; }
+      .hero-photo { justify-self: start; max-width: 380px; }
+      .hero-photo::before { inset: 12px -12px -12px 12px; }
+      .hero-circle { margin-left: 0; align-self: center; }
+      .benefits__grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stats > .stat:nth-child(even) { transform: none; }
+      .stat--wide { grid-template-columns: 1fr; gap: 12px; }
+      .contact { grid-template-columns: 1fr; gap: 10px; }
+      .contact__meta { flex-direction: column; gap: 8px; align-items: flex-start; }
+    }
+
+    /* ===== Reduced motion ===== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .stack-marquee__track { animation: none; }
+      .hero-fade { animation: none; opacity: 1; }
+      .reveal, .reveal.revealed { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="site-header__name" href="#hero">Шупенева Светлана</a>
+    <nav class="site-nav" aria-label="Разделы страницы">
+      <a href="#benefits">Польза</a>
+      <a href="#trust">Доверие</a>
+      <a href="#form">Обсудить</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="wrap">
+        <h1 class="hero__title hero-fade hero-fade--1">
+          <span class="row">Шупенева</span>
+          <span class="row"><span class="paren">Светлана</span></span>
+        </h1>
+        <p class="hero__tagline hero-fade hero-fade--2">финансовый контроллинг · Москва · гибрид</p>
+        <p class="hero__role hero-fade hero-fade--3">Руководитель направления финансового контроллинга&nbsp;/&nbsp;финансовый контролёр</p>
+        <div class="hero__actions hero-fade hero-fade--4">
+          <a class="btn btn--accent" href="#form">Обсудить задачи</a>
+          <a class="btn btn--quiet" href="#contacts">К контактам</a>
+        </div>
+
+        <div class="hero-row">
+          <figure class="hero-photo hero-fade hero-fade--5">
+            <img src="photo_2026-12-18_17-32-53.jpg" alt="Шупенева Светлана — фото">
+          </figure>
+          <div class="hero-side hero-fade hero-fade--5">
+            <p class="hero-lead">Хотите, чтобы отчётность перестала сюрпризить? Я выстраиваю управленческий учёт, где каждая цифра проверяема.</p>
+            <p class="hero-circle">12+&nbsp;лет в финансах, из&nbsp;них 7+&nbsp;в&nbsp;бухгалтерии — я&nbsp;знаю, откуда берётся каждая цифра.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Польза ===== -->
+    <section class="band--olive benefits" id="benefits">
+      <div class="wrap">
+        <div class="benefits__grid">
+          <div class="benefits__intro reveal">
+            <p class="section-label" style="color: var(--cream-soft)">Польза</p>
+            <p class="benefits__intro-text">Не строки из должностной инструкции, а результат, который получит работодатель</p>
+          </div>
+          <article class="tile reveal">
+            <span class="tile__icon" aria-hidden="true">
+              <img src="icon-dashboard-cream.png" alt="">
+              <img class="icon-alt" src="icon-dashboard-ink.png" alt="">
+            </span>
+            <div>
+              <h3>Управленческая отчётность под ключ</h3>
+              <p>P&amp;L, Cash Flow, Balance Sheet, факторный анализ — регулярный, проверяемый и понятный собственнику и финансовому директору.</p>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <span class="tile__icon" aria-hidden="true">
+              <img src="icon-accounting-cream.png" alt="">
+              <img class="icon-alt" src="icon-accounting-ink.png" alt="">
+            </span>
+            <div>
+              <h3>Закрытие периода в срок</h3>
+              <p>Контроль полноты и своевременности отражения операций, календарь обязательных выплат и управляемый график закрытия.</p>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <span class="tile__icon" aria-hidden="true">
+              <img src="icon-data-analysis-cream.png" alt="">
+              <img class="icon-alt" src="icon-data-analysis-ink.png" alt="">
+            </span>
+            <div>
+              <h3>Качество финансовых данных</h3>
+              <p>Сверки между учётными системами, бухгалтерией и компаниями-партнёрами: расхождения нахожу и урегулирую до того, как они попадут в отчёт.</p>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <span class="tile__icon" aria-hidden="true">
+              <img src="icon-framework-cream.png" alt="">
+              <img class="icon-alt" src="icon-framework-ink.png" alt="">
+            </span>
+            <div>
+              <h3>Постановка учёта с нуля</h3>
+              <p>Опыт выстраивания управленческого и финансового учёта в 1С:КА с нуля: логика процессов, требования к доработкам, тестирование, обучение команды.</p>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <span class="tile__icon" aria-hidden="true">
+              <img src="icon-online-analytical-cream.png" alt="">
+              <img class="icon-alt" src="icon-online-analytical-ink.png" alt="">
+            </span>
+            <div>
+              <h3>Автоматизация отчётности</h3>
+              <p>Настройка автоматизации P&amp;L, Cash Flow, BS и загрузок данных в 1С:ERP совместно с разработчиками — меньше ручной обработки.</p>
+            </div>
+          </article>
+          <article class="tile tile--note reveal">
+            <p class="tile__note">С&nbsp;этими процессами вы принимаете решения быстрее — и&nbsp;спите спокойнее в&nbsp;закрытие периода.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Доверие ===== -->
+    <section class="trust" id="trust">
+      <div class="wrap">
+        <div class="trust__head reveal">
+          <p class="section-label">Доверие</p>
+          <h2>Проверенные цифры</h2>
+          <p>Факты из опыта, которые можно подтвердить делом — здесь каждая метрика из реальных проектов.</p>
+        </div>
+        <div class="stats">
+          <article class="stat reveal">
+            <span class="stat__label">Опыт в финансах</span>
+            <span class="stat__value" data-target="12" data-suffix="+ лет">12+ лет</span>
+            <span class="stat__note">из них 7+ лет — бухгалтерский учёт</span>
+          </article>
+          <article class="stat reveal">
+            <span class="stat__label">Выявленное непоступление ДС</span>
+            <span class="stat__value" data-target="9" data-suffix=" млн ₽">9 млн ₽</span>
+            <span class="stat__note">эскалация, риск кассового разрыва отработан</span>
+          </article>
+          <article class="stat reveal">
+            <span class="stat__label">Задолженность закрыта по документам</span>
+            <span class="stat__value" data-target="95" data-suffix="%">95%</span>
+            <span class="stat__note">свыше 100 контрагентов при ликвидации QIWI</span>
+          </article>
+          <article class="stat reveal">
+            <span class="stat__label">Команда под управлением</span>
+            <span class="stat__value" data-target="3" data-suffix=" чел.">3 чел.</span>
+            <span class="stat__note">сроки закрытия периода и качество данных</span>
+          </article>
+          <article class="stat stat--wide reveal">
+            <span class="stat__label">Управленческая отчётность</span>
+            <span class="stat__value">Ежемесячно</span>
+            <span class="stat__note">регулярный контур для финдиректора и акционеров</span>
+          </article>
+        </div>
+
+        <div class="stack-marquee reveal" aria-label="Инструменты">
+          <div class="stack-marquee__track">
+            <span class="stack-marquee__group">1С:ERP<span class="stack-marquee__dot">·</span>1С:КА<span class="stack-marquee__dot">·</span>1С:Бухгалтерия 8.3<span class="stack-marquee__dot">·</span>Excel<span class="stack-marquee__dot">·</span>Google Sheets<span class="stack-marquee__dot">·</span></span>
+            <span class="stack-marquee__group" aria-hidden="true">1С:ERP<span class="stack-marquee__dot">·</span>1С:КА<span class="stack-marquee__dot">·</span>1С:Бухгалтерия 8.3<span class="stack-marquee__dot">·</span>Excel<span class="stack-marquee__dot">·</span>Google Sheets<span class="stack-marquee__dot">·</span></span>
+            <span class="stack-marquee__group" aria-hidden="true">1С:ERP<span class="stack-marquee__dot">·</span>1С:КА<span class="stack-marquee__dot">·</span>1С:Бухгалтерия 8.3<span class="stack-marquee__dot">·</span>Excel<span class="stack-marquee__dot">·</span>Google Sheets<span class="stack-marquee__dot">·</span></span>
+            <span class="stack-marquee__group" aria-hidden="true">1С:ERP<span class="stack-marquee__dot">·</span>1С:КА<span class="stack-marquee__dot">·</span>1С:Бухгалтерия 8.3<span class="stack-marquee__dot">·</span>Excel<span class="stack-marquee__dot">·</span>Google Sheets<span class="stack-marquee__dot">·</span></span>
+            <span class="stack-marquee__group" aria-hidden="true">1С:ERP<span class="stack-marquee__dot">·</span>1С:КА<span class="stack-marquee__dot">·</span>1С:Бухгалтерия 8.3<span class="stack-marquee__dot">·</span>Excel<span class="stack-marquee__dot">·</span>Google Sheets<span class="stack-marquee__dot">·</span></span>
+            <span class="stack-marquee__group" aria-hidden="true">1С:ERP<span class="stack-marquee__dot">·</span>1С:КА<span class="stack-marquee__dot">·</span>1С:Бухгалтерия 8.3<span class="stack-marquee__dot">·</span>Excel<span class="stack-marquee__dot">·</span>Google Sheets<span class="stack-marquee__dot">·</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Обсудить ===== -->
+    <section class="form-section" id="form">
+      <div class="wrap">
+        <p class="section-label reveal">Обсудить</p>
+        <h2 class="reveal">Обсудим ваши задачи?</h2>
+        <p class="form-section__sub reveal">Напишите пару слов о проекте — отвечу в течение рабочего дня.</p>
+        <form class="demo-form reveal" id="demoForm">
+          <label>
+            Имя
+            <input type="text" name="name" required>
+          </label>
+          <label>
+            E-mail
+            <input type="email" name="email" required>
+          </label>
+          <label>
+            Сообщение
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button class="btn btn--accent" type="submit">Отправить</button>
+          <p class="demo-form__notice" id="demoNotice" hidden>
+            Демо-версия: форма не отправляется — свяжитесь со мной напрямую, контакты ниже.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section class="contacts-band" id="contacts">
+      <div class="wrap contacts">
+        <p class="section-label reveal">Контакты</p>
+        <h2 class="reveal">Свяжемся напрямую</h2>
+        <div class="contact reveal">
+          <div class="contact__meta">
+            <span class="contact__label">Телефон</span>
+            <a class="contact__value" href="tel:+79175615401">+7 (917) 561-54-01</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="+7 (917) 561-54-01">Copy</button>
+        </div>
+        <div class="contact reveal">
+          <div class="contact__meta">
+            <span class="contact__label">E-mail</span>
+            <a class="contact__value" href="mailto:s.shupeneva@mail.ru">s.shupeneva@mail.ru</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="s.shupeneva@mail.ru">Copy</button>
+        </div>
+        <div class="contact reveal">
+          <div class="contact__meta">
+            <span class="contact__label">Telegram</span>
+            <a class="contact__value" href="https://t.me/Shu_Lana">@Shu_Lana</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="@Shu_Lana">Copy</button>
+        </div>
+        <div class="contact reveal">
+          <div class="contact__meta">
+            <span class="contact__label">Резюме</span>
+            <a class="contact__value" href="https://hh.ru/resume/df35b337ff07fe38c90039ed1f4a7553416b36?from=share_ios" target="_blank" rel="noopener">hh.ru</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="https://hh.ru/resume/df35b337ff07fe38c90039ed1f4a7553416b36?from=share_ios">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band--olive-deep site-footer">
+    <p>Шупенева Светлана · Руководитель направления финансового контроллинга</p>
+    <p>© 2026</p>
+  </footer>
+
+  <script>
+    // ----- Демо-форма: никуда не отправляем -----
+    const form = document.getElementById('demoForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('demoNotice').hidden = false;
+    });
+
+    // ----- Reveal при скролле: появление блоков один раз -----
+    const revealables = document.querySelectorAll(
+      '.reveal, .stat'
+    );
+    revealables.forEach(function (el) { el.classList.add('reveal'); });
+
+    const revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add('revealed');
+          // после анимации снимаем reveal-классы: hover-эффектам больше
+          // ничего не мешает
+          el.addEventListener('animationend', function handler() {
+            el.removeEventListener('animationend', handler);
+            el.classList.remove('reveal', 'revealed');
+            el.classList.add('shown');
+          });
+          revealObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealables.forEach(function (el) { revealObserver.observe(el); });
+
+    // ----- Копирование контактов в буфер обмена -----
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) { /* нет доступа */ }
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const text = btn.dataset.copy;
+        function confirmCopied() {
+          btn.classList.add('copied');
+          btn.textContent = 'Copied ✓';
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.textContent = 'Copy';
+          }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(confirmCopied, function () {
+            fallbackCopy(text);
+            confirmCopied();
+          });
+        } else {
+          fallbackCopy(text);
+          confirmCopied();
+        }
+      });
+    });
+
+    // ----- Count-up: цифры KPI «набираются» при первом показе -----
+    function animateValue(el) {
+      // токен: новый прогон отменяет предыдущий на этом же элементе
+      el._countToken = (el._countToken || 0) + 1;
+      const myToken = el._countToken;
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1300;
+      const start = performance.now();
+      function tick(now) {
+        if (el._countToken !== myToken) return; // запущен новый прогон
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // при наведении на KPI-карточку счётчик её цифры переигрывается
+    const reduceMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      document.querySelectorAll('.stat').forEach(function (card) {
+        card.addEventListener('mouseenter', function () {
+          const value = card.querySelector('.stat__value');
+          if (value && value.dataset.target) animateValue(value);
+        });
+      });
+    }
+
+    const counters = document.querySelectorAll('.stat__value[data-target]');
+    const statsObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          counters.forEach(animateValue);
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    if (counters.length) statsObserver.observe(document.getElementById('trust'));
+  </script>
+</body>
+</html>
